@@ -1,0 +1,633 @@
+/* Full-Stack Time Zone App Styles */
+
+/* Reset and basic styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+.app {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Authentication Modal */
+.auth-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.auth-modal.hidden {
+    display: none;
+}
+
+.auth-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.auth-content h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #4A5568;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #4A5568;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #E2E8F0;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: border-color 0.2s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.auth-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.auth-btn:hover {
+    transform: translateY(-2px);
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 20px;
+    color: #718096;
+}
+
+.auth-switch a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+/* Header */
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #4A5568;
+    margin: 0;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.welcome-text {
+    color: #4A5568;
+    font-weight: 500;
+}
+
+.logout-btn {
+    background: #E53E3E;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+.logout-btn:hover {
+    background: #C53030;
+}
+
+.current-info {
+    text-align: right;
+}
+
+.current-date {
+    font-size: 1.2rem;
+    color: #718096;
+    margin-bottom: 5px;
+}
+
+.current-time {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #2D3748;
+}
+
+/* Main content sections */
+.main {
+    display: grid;
+    gap: 30px;
+}
+
+section {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    color: #2D3748;
+    text-align: center;
+}
+
+/* Analog Clock Styles */
+.clock-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.analog-clock {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: white;
+    border: 8px solid #E2E8F0;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.clock-face {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    border-radius: 50%;
+}
+
+/* Hour numbers */
+.hour-number {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: #4A5568;
+    top: 20px;
+    left: calc(50% - 20px);
+    transform-origin: 20px 130px;
+    transform: rotate(var(--rotation));
+}
+
+.hour-number::after {
+    content: '';
+    position: absolute;
+    width: 3px;
+    height: 15px;
+    background: #CBD5E0;
+    top: -10px;
+    left: calc(50% - 1.5px);
+    transform: rotate(calc(var(--rotation) * -1));
+}
+
+/* Clock hands */
+.hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: 50% 100%;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.hour-hand {
+    width: 6px;
+    height: 80px;
+    background: #4A5568;
+    margin-left: -3px;
+    z-index: 3;
+}
+
+.minute-hand {
+    width: 4px;
+    height: 110px;
+    background: #667eea;
+    margin-left: -2px;
+    z-index: 4;
+}
+
+.center-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    background: #4A5568;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* World Map Styles */
+.world-map {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.map-svg {
+    width: 100%;
+    max-width: 800px;
+    height: 400px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.city-marker {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.city-marker circle {
+    fill: #CBD5E0;
+    stroke: white;
+    stroke-width: 3;
+    transition: all 0.2s ease;
+}
+
+.city-marker.selected circle {
+    fill: #667eea;
+    r: 8;
+}
+
+.city-marker:hover circle {
+    r: 10;
+    fill: #4C51BF;
+}
+
+.city-marker text {
+    fill: #2D3748;
+    font-size: 12px;
+    font-weight: 600;
+    text-anchor: middle;
+    pointer-events: none;
+}
+
+.city-marker.selected text {
+    fill: #667eea;
+    font-weight: 700;
+}
+
+/* Map Legend */
+.map-legend {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 0.9rem;
+    color: #718096;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.legend-dot.selected {
+    background: #667eea;
+}
+
+.legend-dot.available {
+    background: #CBD5E0;
+}
+
+/* Cities Grid */
+.cities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.city-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease;
+    position: relative;
+}
+
+.city-card:hover {
+    transform: translateY(-5px);
+}
+
+.remove-city {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.2s ease;
+}
+
+.city-card:hover .remove-city {
+    opacity: 1;
+}
+
+.remove-city:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.city-flag {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.city-name {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.city-time {
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 5px;
+}
+
+.city-date {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: 10px;
+}
+
+.timezone-info {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.day-difference {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    margin-left: 8px;
+}
+
+/* Calendar Section */
+.calendar-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.nav-btn {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.2s ease;
+}
+
+.nav-btn:hover {
+    background: #4C51BF;
+}
+
+.week-info {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #4A5568;
+}
+
+.week-calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.day-cell {
+    background: #F7FAFC;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+}
+
+.day-cell:hover {
+    background: #EDF2F7;
+    transform: translateY(-2px);
+}
+
+.day-cell.selected {
+    background: #667eea;
+    color: white;
+    border-color: #4C51BF;
+}
+
+.day-cell.today {
+    border-color: #F56565;
+    background: #FED7D7;
+}
+
+.day-cell.other-month {
+    opacity: 0.4;
+}
+
+.day-number {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.day-name {
+    font-size: 0.8rem;
+    color: #718096;
+    margin-bottom: 5px;
+}
+
+.week-number {
+    font-size: 0.7rem;
+    background: #E2E8F0;
+    color: #4A5568;
+    padding: 2px 6px;
+    border-radius: 6px;
+    margin-top: 5px;
+}
+
+.day-cell.selected .day-name {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.day-cell.selected .week-number {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    color: #718096;
+    font-size: 1.1rem;
+    padding: 40px;
+}
+
+/* Loading state */
+.loading {
+    text-align: center;
+    color: #718096;
+    font-size: 1.1rem;
+    padding: 40px;
+}
+
+/* Error state */
+.error-state {
+    text-align: center;
+    color: #E53E3E;
+    background: #FED7D7;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+/* Success message */
+.success-message {
+    text-align: center;
+    color: #38A169;
+    background: #C6F6D5;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .app {
+        padding: 15px;
+    }
+    
+    .header {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .header-controls {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .title {
+        font-size: 2rem;
+    }
+    
+    .analog-clock {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .cities-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .calendar-controls {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .week-calendar {
+        gap: 8px;
+    }
+    
+    section {
+        padding: 20px;
+    }
+    
+    .auth-content {
+        padding: 30px;
+    }
+}

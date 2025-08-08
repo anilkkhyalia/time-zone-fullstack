@@ -1,0 +1,30 @@
+{
+  "name": "time-zone-fullstack",
+  "version": "1.0.0",
+  "description": "Full-stack World Time Zone and Calendar App",
+  "main": "server.js",
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "setup-db": "node setup-database.js",
+    "postinstall": "npm run setup-db"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "bcrypt": "^5.1.1",
+    "jsonwebtoken": "^9.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": ["timezone", "calendar", "fullstack", "express", "sqlite"],
+  "author": "Your Name",
+  "license": "MIT"
+}

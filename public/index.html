@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Time Zone & Calendar - Full Stack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Auth Modal -->
+        <div class="auth-modal" id="auth-modal">
+            <div class="auth-content">
+                <h2 id="auth-title">Welcome to World Time Zone</h2>
+                <form id="auth-form">
+                    <div class="form-group" id="username-group" style="display: none;">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" required minlength="6">
+                    </div>
+                    <button type="submit" class="auth-btn" id="auth-submit">Login</button>
+                    <p class="auth-switch">
+                        Don't have an account? 
+                        <a href="#" id="auth-switch-link">Register here</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">🌍 World Time Zone</h1>
+            <div class="header-controls">
+                <div class="user-info">
+                    <span class="welcome-text" id="welcome-text"></span>
+                    <button class="logout-btn" id="logout-btn">Logout</button>
+                </div>
+                <div class="current-info">
+                    <div class="current-date" id="current-date"></div>
+                    <div class="current-time" id="current-time"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Analog Clock Section -->
+            <section class="clock-section">
+                <h2>Set Time</h2>
+                <div class="clock-container">
+                    <div class="analog-clock" id="analog-clock">
+                        <div class="clock-face">
+                            <!-- Hour Numbers -->
+                            <div class="hour-number" style="--rotation: 0deg">12</div>
+                            <div class="hour-number" style="--rotation: 30deg">1</div>
+                            <div class="hour-number" style="--rotation: 60deg">2</div>
+                            <div class="hour-number" style="--rotation: 90deg">3</div>
+                            <div class="hour-number" style="--rotation: 120deg">4</div>
+                            <div class="hour-number" style="--rotation: 150deg">5</div>
+                            <div class="hour-number" style="--rotation: 180deg">6</div>
+                            <div class="hour-number" style="--rotation: 210deg">7</div>
+                            <div class="hour-number" style="--rotation: 240deg">8</div>
+                            <div class="hour-number" style="--rotation: 270deg">9</div>
+                            <div class="hour-number" style="--rotation: 300deg">10</div>
+                            <div class="hour-number" style="--rotation: 330deg">11</div>
+                            
+                            <!-- Clock Hands -->
+                            <div class="hand hour-hand" id="hour-hand"></div>
+                            <div class="hand minute-hand" id="minute-hand"></div>
+                            <div class="center-dot"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- World Map Section -->
+            <section class="map-section">
+                <h2>Select Cities</h2>
+                <div class="world-map">
+                    <svg viewBox="0 0 1000 500" class="map-svg">
+                        <!-- Simplified world continents -->
+                        <rect width="1000" height="500" fill="#a8d8ff" opacity="0.3"/>
+                        
+                        <!-- North America -->
+                        <path d="M100,100 L300,80 L350,200 L250,300 L150,280 L100,200 Z" 
+                              fill="#90c695" stroke="#7ab87f" stroke-width="2"/>
+                        
+                        <!-- South America -->
+                        <path d="M200,320 L300,300 L320,450 L280,480 L200,470 L180,400 Z" 
+                              fill="#90c695" stroke="#7ab87f" stroke-width="2"/>
+                        
+                        <!-- Europe -->
+                        <path d="M450,80 L550,70 L580,150 L520,180 L450,160 Z" 
+                              fill="#90c695" stroke="#7ab87f" stroke-width="2"/>
+                        
+                        <!-- Africa -->
+                        <path d="M480,200 L580,180 L600,380 L520,420 L480,400 L460,300 Z" 
+                              fill="#90c695" stroke="#7ab87f" stroke-width="2"/>
+                        
+                        <!-- Asia -->
+                        <path d="M600,60 L850,50 L900,250 L800,300 L700,280 L600,200 Z" 
+                              fill="#90c695" stroke="#7ab87f" stroke-width="2"/>
+                        
+                        <!-- Australia -->
+                        <path d="M750,350 L850,340 L870,400 L800,420 L750,400 Z" 
+                              fill="#90c695" stroke="#7ab87f" stroke-width="2"/>
+                        
+                        <!-- City Markers -->
+                        <g id="city-markers">
+                            <!-- Cities will be added by JavaScript -->
+                        </g>
+                    </svg>
+                </div>
+                <div class="map-legend">
+                    <span><span class="legend-dot selected"></span> Selected Cities</span>
+                    <span><span class="legend-dot available"></span> Available Cities</span>
+                </div>
+            </section>
+
+            <!-- Selected Cities Display -->
+            <section class="cities-section">
+                <h2>Your Selected Cities</h2>
+                <div class="cities-grid" id="cities-grid">
+                    <!-- Selected cities will appear here -->
+                </div>
+            </section>
+
+            <!-- Week Calendar -->
+            <section class="calendar-section">
+                <h2>Week Calendar</h2>
+                <div class="calendar-controls">
+                    <button class="nav-btn" id="prev-week">← Previous Week</button>
+                    <span class="week-info" id="week-info"></span>
+                    <button class="nav-btn" id="next-week">Next Week →</button>
+                </div>
+                <div class="week-calendar" id="week-calendar">
+                    <!-- Week calendar will be generated by JavaScript -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
